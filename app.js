@@ -69,10 +69,6 @@ app.use(session(sessionConfig));
 app.use(flash());
 app.use(helmet());
 
-
-    "https://api.maptiler.com/",
-];
-
 const scriptSrcUrls = [
     "https://stackpath.bootstrapcdn.com/",
     "https://kit.fontawesome.com/",
