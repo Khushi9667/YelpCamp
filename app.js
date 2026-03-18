@@ -76,17 +76,21 @@ const scriptSrcUrls = [
     "https://cdn.jsdelivr.net/",
     "https://cdnjs.cloudflare.com/",
     "httpstiny.cdn.com/",
-    "https://api.mapbox.com/"
+    "https://api.mapbox.com/",
+    "https://api.tiles.mapbox.com/",
+    "https://kit.fontawesome.com/",
 ];
 
 const styleSrcUrls = [
+    "https://kit-free.fontawesome.com/",
     "https://stackpath.bootstrapcdn.com/",
+    "https://api.mapbox.com/",
+    "https://api.tiles.mapbox.com/",
     "https://fonts.googleapis.com/",
     "https://use.fontawesome.com/",
     "https://cdn.jsdelivr.net",
     "https://cdn.maptiler.com/",
     "https://api.maptiler.com/",
-    "https://api.mapbox.com/"
 ];
 
 const connectSrcUrls = [
@@ -94,6 +98,10 @@ const connectSrcUrls = [
     "https://cdn.maptiler.com/",
     "https://stackpath.bootstrapcdn.com/", // Add this
     "https://cdn.jsdelivr.net/",         // Add this
+    "https://api.mapbox.com/",
+    "https://a.tiles.mapbox.com/",
+    "https://b.tiles.mapbox.com/",
+    "https://events.mapbox.com/",
 ];
 
 const fontSrcUrls = [
