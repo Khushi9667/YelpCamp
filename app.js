@@ -73,25 +73,32 @@ const scriptSrcUrls = [
     "https://stackpath.bootstrapcdn.com/",
     "https://kit.fontawesome.com/",
     "https://cdnjs.cloudflare.com/",
-    "https://cdn.jsdelivr.net",
-    "https://cdn.maptiler.com/", // <-- MapTiler allowed here
+    "https://cdn.jsdelivr.net/",
+    "https://cdn.maptiler.com/",
 ];
 const styleSrcUrls = [
     "https://kit-free.fontawesome.com/",
     "https://stackpath.bootstrapcdn.com/",
     "https://fonts.googleapis.com/",
     "https://use.fontawesome.com/",
-    "https://cdn.jsdelivr.net",
-    "https://cdn.maptiler.com/", // <-- MapTiler allowed here
+    "https://cdn.jsdelivr.net/",
+    "https://cdn.maptiler.com/",
+    "https://cdnjs.cloudflare.com/", // Allows FontAwesome CSS
 ];
 const connectSrcUrls = [
-    "https://api.maptiler.com/", // <-- MapTiler API allowed here
+    "https://api.maptiler.com/",
+    "https://cdn.jsdelivr.net/", // Clears the Popper.js source map error
+    "https://stackpath.bootstrapcdn.com/" // Clears the Bootstrap source map error
 ];
-const fontSrcUrls = [];
+const fontSrcUrls = [
+    "https://fonts.gstatic.com/",
+    "https://cdnjs.cloudflare.com/", // Allows FontAwesome fonts to load
+];
 
 app.use(
     helmet({
-        crossOriginEmbedderPolicy: false, // <-- Fixes the strict CORS blocking!
+        crossOriginEmbedderPolicy: false,
+        crossOriginResourcePolicy: false, 
         contentSecurityPolicy: {
             directives: {
                 defaultSrc: [],
@@ -114,8 +121,6 @@ app.use(
     })
 );
 
-app.use(passport.initialize());
-app.use(passport.session());
 passport.use(new LocalStrategy(User.authenticate()));
 
 passport.serializeUser(User.serializeUser());
