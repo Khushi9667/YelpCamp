@@ -69,67 +69,51 @@ app.use(session(sessionConfig));
 app.use(flash());
 app.use(helmet());
 
-const scriptSrcUrls = [
-    "https://stackpath.bootstrapcdn.com/",
+
     "https://api.maptiler.com/",
-    "https://cdn.maptiler.com/",
-    "https://cdn.jsdelivr.net/",
-    "https://cdnjs.cloudflare.com/",
-    "httpstiny.cdn.com/",
-    "https://api.mapbox.com/",
-    "https://api.tiles.mapbox.com/",
-    "https://kit.fontawesome.com/",
 ];
 
+const scriptSrcUrls = [
+    "https://stackpath.bootstrapcdn.com/",
+    "https://kit.fontawesome.com/",
+    "https://cdnjs.cloudflare.com/",
+    "https://cdn.jsdelivr.net",
+    "https://cdn.maptiler.com/", // <-- MapTiler allowed here
+];
 const styleSrcUrls = [
     "https://kit-free.fontawesome.com/",
     "https://stackpath.bootstrapcdn.com/",
-    "https://api.mapbox.com/",
-    "https://api.tiles.mapbox.com/",
     "https://fonts.googleapis.com/",
     "https://use.fontawesome.com/",
     "https://cdn.jsdelivr.net",
-    "https://cdn.maptiler.com/",
-    "https://api.maptiler.com/",
+    "https://cdn.maptiler.com/", // <-- MapTiler allowed here
 ];
-
 const connectSrcUrls = [
-    "https://api.maptiler.com/",
-    "https://cdn.maptiler.com/",
-    "https://stackpath.bootstrapcdn.com/", // Add this
-    "https://cdn.jsdelivr.net/",         // Add this
-    "https://api.mapbox.com/",
-    "https://a.tiles.mapbox.com/",
-    "https://b.tiles.mapbox.com/",
-    "https://events.mapbox.com/",
+    "https://api.maptiler.com/", // <-- MapTiler API allowed here
 ];
-
-const fontSrcUrls = [
-    "https://fonts.gstatic.com/",
-    "https://use.fontawesome.com/",
-    "https://cdn.jsdelivr.net/",
-];
+const fontSrcUrls = [];
 
 app.use(
-    helmet.contentSecurityPolicy({
-        directives: {
-            defaultSrc: [],
-            connectSrc: ["'self'", ...connectSrcUrls],
-            scriptSrc: ["'unsafe-inline'", "'self'", ...scriptSrcUrls],
-            styleSrc: ["'self'", "'unsafe-inline'", ...styleSrcUrls],
-            workerSrc: ["'self'", "blob:"],
-            objectSrc: [],
-            imgSrc: [
-                "'self'",
-                "blob:",
-                "data:",
-                "https://res.cloudinary.com/dhpjk74er/", 
-                "https://images.unsplash.com/",
-                "https://api.maptiler.com/",
-                "https://cdn.maptiler.com/",
-            ],
-            fontSrc: ["'self'", ...fontSrcUrls],
-            mediaSrc: ["'self'", "https://res.cloudinary.com/dhpjk74er/"],
+    helmet({
+        crossOriginEmbedderPolicy: false, // <-- Fixes the strict CORS blocking!
+        contentSecurityPolicy: {
+            directives: {
+                defaultSrc: [],
+                connectSrc: ["'self'", ...connectSrcUrls],
+                scriptSrc: ["'unsafe-inline'", "'self'", ...scriptSrcUrls],
+                styleSrc: ["'self'", "'unsafe-inline'", ...styleSrcUrls],
+                workerSrc: ["'self'", "blob:"],
+                objectSrc: [],
+                imgSrc: [
+                    "'self'",
+                    "blob:",
+                    "data:",
+                    "https://res.cloudinary.com/", 
+                    "https://images.unsplash.com/",
+                    "https://api.maptiler.com/",
+                ],
+                fontSrc: ["'self'", ...fontSrcUrls],
+            },
         },
     })
 );
