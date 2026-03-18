@@ -76,6 +76,7 @@ const scriptSrcUrls = [
     "https://cdn.jsdelivr.net/",
     "https://cdnjs.cloudflare.com/",
     "httpstiny.cdn.com/",
+    "https://api.mapbox.com/"
 ];
 
 const styleSrcUrls = [
@@ -85,6 +86,7 @@ const styleSrcUrls = [
     "https://cdn.jsdelivr.net",
     "https://cdn.maptiler.com/",
     "https://api.maptiler.com/",
+    "https://api.mapbox.com/"
 ];
 
 const connectSrcUrls = [
